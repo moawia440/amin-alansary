@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>الشيخ أمين الأنصاري</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e1a24" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+
+    <div class="site-bg" aria-hidden="true"></div>
+
+    <!-- ===== footer ===== -->
+     
+    <!-- ===== end footer ===== -->
+    <div class="readbar" aria-hidden="true">
+      <span class="readbar__fill" id="readbarFill"></span>
+    </div>
+
+    <!-- Cursor halo (desktop only) -->
+    <div class="cursorHalo" id="cursorHalo" aria-hidden="true"></div>
+
+    <!-- Book Blurb Modal -->
+    <div class="bookModal" id="bookModal" aria-hidden="true">
+      <div class="bookModal__backdrop" data-close></div>
+
+      <article
+        class="bookModal__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="نبذة عن الكتاب"
+      >
+        <header class="bookModal__top">
+          <div class="bookModal__titleWrap">
+            <span class="bookModal__dot" aria-hidden="true"></span>
+            <div>
+              <strong id="bmTitle">عنوان الكتاب</strong>
+              <div class="bookModal__sub">نبذة مختصرة</div>
+            </div>
+          </div>
+
+          <button
+            class="bookModal__close"
+            type="button"
+            id="bmClose"
+            aria-label="إغلاق"
+          >
+            ✕
+          </button>
+        </header>
+
+        <div class="bookModal__body">
+          <figure class="bookModal__cover">
+            <img id="bmCover" src="" alt="" />
+            <div class="bookModal__shine" aria-hidden="true"></div>
+          </figure>
+
+          <div class="bookModal__text">
+            <p id="bmBlurb"></p>
+
+            <div class="bookModal__actions">
+              <button class="btn btn--glass" type="button" id="bmCopy">
+                نسخ النبذة
+              </button>
+              <button class="btn btn--premium" type="button" id="bmReadMode">
+                افتح في وضع القراءة
+              </button>
+            </div>
+
+            <div class="bookModal__hint">
+              تلميح: اضغط <kbd>Esc</kbd> للإغلاق.
+            </div>
+          </div>
+        </div>
+        <div class="intelModal" id="intelModal" aria-hidden="true">
+  <div class="intelModal__backdrop" data-close></div>
+
+<!-- ===== Intel Video Modal (Square Video) ===== -->
+<div class="intelModal" id="intelModal" aria-hidden="true">
+  <div class="intelModal__backdrop" data-close></div>
+
+  <section class="intelModal__panel" role="dialog" aria-modal="true" aria-label="تشغيل الفيديو">
+    <header class="intelModal__top">
+      <div class="intelModal__title">
+        <span class="intelModal__dot" aria-hidden="true"></span>
+        <div>
+          <strong id="intelModalTitle">فتح التسجيل</strong>
+          <div class="intelModal__sub" id="intelModalSub">جارٍ فك التشفير…</div>
+        </div>
+      </div>
+
+      <button class="intelModal__close" type="button" id="intelModalClose" aria-label="إغلاق">✕</button>
+    </header>
+
+    <div class="intelModal__body">
+      <!-- cinematic loading layer -->
+      <div class="intelModal__scan" id="intelModalScan" aria-hidden="true">
+        <div class="scanLine"></div>
+        <div class="scanText">DECRYPTING STREAM…</div>
+      </div>
+
+      <!-- ✅ Square video -->
+      <div class="video-box">
+        <iframe
+          id="intelModalFrame"
+          title="YouTube video"
+          src=""
+          loading="lazy"
+          frameborder="0"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+
+      </article>
+    </div>
+
+    </div>
+  </section>
+</div>
+
+
+    <!-- ===== Reading Mode Overlay ===== -->
+    <div class="reading" id="reading" aria-hidden="true">
+      <div class="reading__backdrop" data-close></div>
+
+      <article
+        class="reading__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="وضع القراءة"
+      >
+        <header class="reading__top">
+          <div class="reading__title">
+            <span class="reading__dot" aria-hidden="true"></span>
+            <div>
+              <strong>وضع القراءة</strong>
+              <div class="reading__sub">قراءة هادئة بدون تشتيت</div>
+            </div>
+          </div>
+
+          <button
+            class="reading__close"
+            type="button"
+            id="closeReading"
+            aria-label="إغلاق"
+          >
+            ✕
+          </button>
+        </header>
+
+        <div class="reading__tools">
+          <button
+            class="tool"
+            type="button"
+            id="fontMinus"
+            aria-label="تصغير الخط"
+          >
+            A−
+          </button>
+          <button
+            class="tool"
+            type="button"
+            id="fontPlus"
+            aria-label="تكبير الخط"
+          >
+            A+
+          </button>
+
+          <button
+            class="tool tool--toggle"
+            type="button"
+            id="toggleTheme"
+            aria-label="تبديل النمط"
+          >
+            <span class="tool__chip" aria-hidden="true"></span>
+            <span id="themeLabel">فاتح</span>
+          </button>
+
+          <button
+            class="tool"
+            type="button"
+            id="copyReading"
+            aria-label="نسخ النص"
+          >
+            نسخ
+          </button>
+        </div>
+
+        <div class="reading__content" id="readingContent">
+          <h2 class="reading__h">الشيخ أمين الأنصاري</h2>
+          <p class="reading__p">
+            هذا فضاءٌ معرفيٌّ مُصمَّم لقراءةٍ هادئة؛ يقدّم العلم في هيئةٍ
+            معاصرة، ويجمع بين وضوح الفكرة ورِقّة الأسلوب.
+          </p>
+          <p class="reading__p">
+            يمكنك هنا تصفّح المؤلفات والمرئيات والإجازات بسلاسة، مع تركيز كامل
+            على المعنى… دون تشتيت بصري.
+          </p>
+
+          <blockquote class="reading__q" id="readingQuote">
+            إن صفاء النية يسبق صفاء العبادة.
+          </blockquote>
+
+          <div class="reading__hint">تلميح: اضغط <kbd>Esc</kbd> للخروج.</div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ===== LED HEADER ===== -->
+    <header class="auroraHeader" id="siteHeader">
+        <span class="aurora-led-strip" aria-hidden="true"></span>
+
+  <div class="auroraHeader__bar">
+    <!-- LED layer -->
+    <span class="auroraHeader__led" aria-hidden="true"></span>
+
+    <!-- Brand -->
+    <a class="auroraBrand" href="#top" aria-label="الصفحة الرئيسية">
+      <span class="auroraBrand__mark">A</span>
+      <span class="auroraBrand__name">الشيخ الدكتور أمين الأنصاري</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="auroraNav" aria-label="التنقل الرئيسي">
+      <a href="#about">السيرة</a>
+      <a href="#books">الكتب</a>
+      <a href="#videos">المرئيات</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+
+    <!-- Mobile Hamburger -->
+    <button class="auroraBurger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="auroraMenu" id="mobileMenu" aria-hidden="true">
+    <div class="auroraMenu__panel">
+      <a href="#about" class="auroraMenu__link">السيرة</a>
+      <a href="#books" class="auroraMenu__link">الكتب</a>
+      <a href="#videos" class="auroraMenu__link">المرئيات</a>
+      <a href="#contact" class="auroraMenu__link">تواصل</a>
+    </div>
+
+    <button class="auroraMenu__backdrop" type="button" aria-label="إغلاق القائمة"></button>
+  </div>
+</header>
+
+
+
+    <!-- ===== HERO ===== -->
+    <section class="hero hero--poem" id="top">
+      <div class="hero__bg"></div>
+
+      <div class="hero__wrap">
+        <!-- LEFT: POEM INTRO -->
+        <div class="hero__copy">
+          <div class="poem">
+            <div class="poem__line"></div>
+
+            <div class="poem__content">
+              <p class="poem__row">الشيخ <strong>أمين الأنصاري</strong></p>
+              <p class="poem__row">صوتٌ علميٌّ معاصر… يربط الأصل بالوعي</p>
+              <p class="poem__row">ومعرفةٌ تُلامس القلب بلا ضجيج</p>
+            </div>
+            <div class="living-quote" aria-live="polite">
+              <span class="living-quote__label">شاهد حي</span>
+              <p class="living-quote__text" id="livingQuoteText"></p>
+            </div>
+
+            <button class="btn btn--monk" type="button" id="openReading">
+              <span class="btn__icon" aria-hidden="true">☾</span>
+              <span>وضع القراءة</span>
+            </button>
+
+            <div class="poem__cta">
+              <a class="btn btn--premium" href="#books">
+                <span class="btn__icon" aria-hidden="true">✦</span>
+                <span>استكشف المكتبة</span>
+              </a>
+
+              <a class="btn btn--glass" href="#videos">
+                <span>شاهد المرئيات</span>
+              </a>
+            </div>
+
+            <div class="poem__meta">
+              <span class="pill">مؤلفات</span>
+              <span class="pill">مرئيات</span>
+              <span class="pill">إجازات</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: PORTRAIT PREMIUM -->
+        <div class="hero__portrait" aria-hidden="true">
+          <div class="portrait">
+            <div class="portrait__halo"></div>
+
+            <div class="portrait__frame">
+              <img src="amin_upscayl_6x_upscayl-standard-4x.png" alt="" loading="eager" decoding="async" />
+              <div class="portrait__shine"></div>
+              <div class="portrait__grid"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll">
+        <span class="scrollDot"></span>
+      </div>
+    </section>
+
+
+<!-- ===== about ===== -->
+   <section class="gravity-bio" id="about">
+
+  <!-- LEFT: CONTENT -->
+  <div class="gravity-content">
+
+    <section class="glass-title-section">
+  <h1 class="glass-title">السيرة الذاتية</h1>
+</section>
+
+
+    <h2 class="gravity-title">
+      الشيخ الدكتور<br />أمين الأنصاري
+    </h2>
+
+    <div class="gravity-text">
+        <h3 class="">نبذة تعريفية</h3>
+      <p data-gravity>
+                 الشيخ أمين الأنصاري داعية إسلامي وخطيب ومحاضر في العلوم الشرعية، عُرف
+          بخطابه الوعظي المؤثر، وحرصه على ربط الناس بالقرآن الكريم والسنة النبوية،
+          والدعوة إلى التمسك بالمنهج الإسلامي الوسطي القائم على العلم والعمل
+          والأخلاق.
+
+      </p>
+<h3 > النشأة وطلب العلم</h3>
+      <p data-gravity>
+        
+       نشأ الشيخ أمين الأنصاري في بيئة إسلامية محافظة، واهتم منذ وقت مبكر بطلب
+          العلم الشرعي، فحرص على تعلّم أصول الدين، والعقيدة، والفقه، والسيرة
+          النبوية، وتزكية النفوس، وتلقّى علمه على أيدي عدد من العلماء والدعاة،
+          وواصل مسيرته العلمية عبر القراءة والمطالعة وحضور مجالس العلم.
+      </p>
+
+<h3 >   المنهج الدعوي</h3>
+      <p data-gravity>
+               ينتهج الشيخ منهج أهل السنة والجماعة، ويعتمد في دعوته على القرآن الكريم
+          والسنة النبوية الصحيحة بفهم السلف الصالح، ويركّز على إصلاح القلوب وتقوية
+          الإيمان ونشر القيم الإسلامية.
+      </p>
+<h3 >    النشاط الدعوي</h3>
+      <p data-gravity>
+           يمارس الشيخ نشاطه الدعوي من خلال الخطب والدروس في المساجد، والمحاضرات
+          العامة، والمشاركة في الندوات الدعوية، ونشر المحتوى الدعوي المرئي والمسموع
+          عبر المنصات الرقمية، مع اهتمام خاص بقضايا الشباب وبناء الوعي الديني
+          الصحيح.
+      </p>
+
+<h3 >     الرسالة والرؤية</h3>
+      <p data-gravity>
+                   الدعوة إلى الله بالحكمة والموعظة الحسنة، ونشر العلم الشرعي الصحيح، وبناء
+          الفرد المسلم الواعي بدينه، والمساهمة في إحياء القيم الإسلامية وتربية
+          جيلٍ مرتبط بكتاب الله وسنة نبيه ﷺ.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT: PORTRAIT -->
+  <div class="gravity-portrait">
+    <img src="amin 2_upscayl_6x_upscayl-standard-4x.png" alt="الشيخ الدكتور أمين الأنصاري" />
+  </div>
+
+</section>
+
+
+
+
+    <!-- ===== BOOKS ===== -->
+    <section class="editorial-books" id="books">
+      <header class="editorial-head">
+        <h2>الكتب</h2>
+        <p>مؤلفات تُقرأ بالعقل… وتُقدَّم بذوق</p>
+      </header>
+
+      <div class="editorial-grid">
+        <!-- Book 01 -->
+        <article class="e-card">
+          <div class="e-card__title">
+            <span class="e-index">01</span>
+            <h3>الطفل المسلم</h3>
+          </div>
+
+          <div class="e-card__reveal">
+            <img src="book children.jpg" alt="الطفل المسلم" />
+            <div class="e-card__text">
+              <p>
+                كتاب تربوي يضع أساس بناء الطفل على الإيمان والأخلاق والسلوك.
+              </p>
+
+              <button
+                class="btn btn--premium js-book"
+                type="button"
+                data-title="الطفل المسلم"
+                data-cover="book children.jpg"
+                data-blurb="كتاب تربوي يركّز على تشكيل وعي الطفل المسلم، وبناء شخصيته على القيم، وربط السلوك اليومي بمعاني الإيمان والرحمة والانضباط."
+              >
+                اقرأ
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Book 02 -->
+        <article class="e-card">
+          <div class="e-card__title">
+            <span class="e-index">02</span>
+            <h3>قصص الأنبياء للأطفال</h3>
+          </div>
+
+          <div class="e-card__reveal">
+            <img src="قصص الانبياء.jfif" alt="طريق اليقين" />
+            <div class="e-card__text">
+              <p>قصص الانبياء المصورة للشيخ أمين الانصارى .</p>
+
+              <button
+                class="btn btn--premium js-book"
+                type="button"
+                data-title="قصص الأنبياء للأطفال"
+                data-cover="قصص الانبياء.jfif"
+                data-blurb="     دة مخصوص للامهات الى مش عارفة ازاى تبدء وتشرح قصص الانبياء وعايزة حاجة مبسطة وموثوق منها."
+              >
+                نبذه عن الكتاب
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Book 03 -->
+        <article class="e-card">
+          <div class="e-card__title">
+            <span class="e-index">03</span>
+            <h3>أبناء الأنبياء</h3>
+          </div>
+
+          <div class="e-card__reveal">
+            <img src="images 3.jfif" alt="أبناء الأنبياء" />
+            <div class="e-card__text">
+              <br>
+                تجدون في هذا الكتاب الماتع </br>🔹 أرقى أساليب التربية وأذكى وسائل
+                التعليم 👌 .
+              </p>
+
+              <button
+                class="btn btn--premium js-book"
+                type="button"
+                data-title="فقه القلوب"
+                data-cover="images 3 2.jfif"
+                data-blurb="     كيف أسس إبراهيم -عليه السلام- علم التربية وربى أبنائه أنبياءً وملوكًا  صبر يعقوب على بنيه حتى أصبحوا حكام مصر  وعائلة المحاريب ربّوا أبنائهم وأصلحوا أمتهم وهم يصلون في مساجدهم"
+              >
+                نبذه عن الكتاب
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Book 04 -->
+        <article class="e-card">
+          <div class="e-card__title">
+            <span class="e-index">04</span>
+            <h3>  رسول الله زوجا</h3>
+          </div>
+
+          <div class="e-card__reveal">
+            <img src="images 4.jfif" alt="رسول الله زوجا" />
+            <div class="e-card__text">
+              <p>       وقد كان النبى ﷺ يحمل فى قلبه لزوجته هذا الود الصافى والحب الدافى..
+بتعامل معه‍ا كزوجة.. وحبيبة.. وصديقة...</p>
+
+              <button
+                class="btn btn--premium js-book"
+                type="button"
+                data-title="رسائل إلى الشباب"
+                data-cover="images 4.jfif"
+                data-blurb=" وقد كان النبى ﷺ يحمل فى قلبه لزوجته هذا الود الصافى والحب الدافى..
+بتعامل معه‍ا كزوجة.. وحبيبة.. وصديقة.. 
+وتوغل فى اعماق نفسها الرقيقة.. وأخذ يُناجيها بدفء العاطفه.. ويبعث الى قلبها برسائل الحب.. ويمس مشاعرها بأنامل حنانه.. ولمسات رقته ﷺ
+فأخذ يأسو جراحها.. وينعش افراحها.. ويمسح بيده مسحات حزنها.. وينفض عنها غيوم همومها.. فأصبح ﷺ لها فرحها إذا حزنت ويسرها اذا ضاقت وعونها إذا تعبت.. فأحبته بقلبها.. وأحترمته بعقلها..
+عدد الصفحات : 332 صفحه
+للشيخ أمين الانصارى
+تقديم الشيخ مصطفى العدوى."
+              >
+                نبذه عن الكتاب
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== VIDEOS ===== -->
+    <section class="intel-wall" id="videos">
+
+  <header class="intel-wall__head">
+    <span class="intel-chip">INTELLIGENCE ARCHIVE</span>
+    <h2>الفيديوهات</h2>
+    <p>     فيدوهات مختارة ل د.أمين الأنصاري</p>
+  </header>
+
+  <div class="intel-wall__timeline">
+
+    <!-- LINE -->
+    <div class="intel-line"></div>
+
+    <!-- ITEM 01 -->
+    <article class="intel-item">
+      <span class="intel-node"></span>
+
+      <div class="intel-card">
+        <div class="intel-top">
+          <span class="intel-code">-oOhHCSzXIk</span>
+          <span class="intel-status active">ACTIVE</span>
+        </div>
+
+        <h3> معرفة الله </h3>
+
+        <p class="intel-desc">
+                رحلة إلي الله | الشيخ أمين الأنصاري .
+        </p>
+
+        <button class="intel-open" data-video="https://www.youtube.com/embed/-oOhHCSzXIk">فتح التسجيل</button>
+
+      </div>
+    </article>
+
+    <!-- ITEM 02 -->
+    <article class="intel-item">
+      <span class="intel-node"></span>
+
+      <div class="intel-card">
+        <div class="intel-top">
+          <span class="intel-code">FILE–B14</span>
+          <span class="intel-status archived">ARCHIVED</span>
+        </div>
+
+        <h3> الإلة</h3>
+
+        <p class="intel-desc">
+               رحلة إلي الله | الشيخ أمين الأنصاري.
+        </p>
+
+         <button class="intel-open" data-video="https://www.youtube.com/embed/ggU1hcljNJw">فتح التسجيل</button>
+      </div>
+    </article>
+
+    <!-- ITEM 03 -->
+    <article class="intel-item">
+      <span class="intel-node"></span>
+
+      <div class="intel-card">
+        <div class="intel-top">
+          <span class="intel-code">FILE–C77</span>
+          <span class="intel-status active">ACTIVE</span>
+        </div>
+
+        <h3> فاهم 44</h3>
+
+        <p class="intel-desc">
+               المهاجر إلى الله - إبراهيم عليه السلام نموذجا | مع د. أمين الأنصاري.
+        </p>
+
+        <button class="intel-open" data-video="https://www.youtube.com/embed/zaA_bsanOWw">فتح التسجيل</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+    <!-- ===== FOOTER ===== -->
+ <footer class="living-footer" id="footer">
+  <div class="footer-bg"></div>
+
+  <div class="footer-inner">
+    <div class="footer-manifesto">
+      <p class="footer-line" data-reveal>المعرفة مسؤولية…</p>
+      <p class="footer-line" data-reveal>والكلمة أمانة.</p>
+    </div>
+
+    <nav class="footer-nav">
+      <a href="#books" data-reveal>الكتب</a>
+      <a href="#videos" data-reveal>المرئيات</a>
+      <a href="#about" data-reveal>عن الشيخ</a>
+      <a href="#contact" data-reveal>تواصل</a>
+    </nav>
+
+    <div class="footer-meta" data-reveal>
+      <span>© <span id="year"></span> جميع الحقوق محفوظة</span>
+    </div>
+  </div>
+</footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
